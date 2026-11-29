@@ -2,6 +2,21 @@
 
 **Live Demo:** https://hsk-sentinel.x402-zero-proxy-api.workers.dev  
 **Target Network:** HashKey Chain Testnet (`Chain ID 133`, `https://testnet.hsk.xyz`) & Mainnet (`Chain ID 177`)  
+
+---
+
+## Live Verified HashKey Chain Testnet (`Chain ID 133`) Deployments
+
+| Component | Address / Transaction Hash | Explorer |
+|---|---|---|
+| **HSPMandateGateway.sol** | `0x3C66cEE4515058AF85af4AF91a684f72F3EFf068` | [View Contract](https://testnet-explorer.hskchain.net/address/0x3C66cEE4515058AF85af4AF91a684f72F3EFf068) |
+| **HSKAgentRiskVault.sol** | `0xC3B766ff72e285c7CE6CaC4D0D0B91629a4aF40b` | [View Contract](https://testnet-explorer.hskchain.net/address/0xC3B766ff72e285c7CE6CaC4D0D0B91629a4aF40b) |
+| **TestUSDT / TestWHSK** | `0xaD5c0F5b3eE0D3FBE2666A922567E453563a01e6` / `0xe7619ADddb334971ed5bA69571dD53C52E1E7993` | [TestUSDT](https://testnet-explorer.hskchain.net/address/0xaD5c0F5b3eE0D3FBE2666A922567E453563a01e6) |
+| **MockHSKSwapRouter** | `0x1Ce55f4E5b08dFF3fe19E4aC679fd886C5056786` | [View Router](https://testnet-explorer.hskchain.net/address/0x1Ce55f4E5b08dFF3fe19E4aC679fd886C5056786) |
+| **Live EIP-712 `registerMandateBySig`** | `0xa72fb7556f306f510847350695b5d3b73e760c187d8e5df4e54f027107b56a81` | [View Tx](https://testnet-explorer.hskchain.net/tx/0xa72fb7556f306f510847350695b5d3b73e760c187d8e5df4e54f027107b56a81) |
+| **Live `settleWithMandate` (`HSPComplianceReceipt`)** | `0xe7b58dab20b9e2df8465a00757a72270c41b240452e69981d7cc3aceaa80c033` | [View Tx](https://testnet-explorer.hskchain.net/tx/0xe7b58dab20b9e2df8465a00757a72270c41b240452e69981d7cc3aceaa80c033) |
+| **Live `executeGuardedSwap` (`500 USDT -> 1000 WHSK`)** | `0x18beeec55dfccfc9554cfa67f41b2a265719caf458b94e94309b2c23ad3a7ed7` | [View Tx](https://testnet-explorer.hskchain.net/tx/0x18beeec55dfccfc9554cfa67f41b2a265719caf458b94e94309b2c23ad3a7ed7) |
+
 **Hackathon Tracks:**
 - **Track 1 — AI Agent Trading (HSKSwap):** Autonomous live market monitoring, spread/momentum signal generation, deterministic on-chain risk guardrails (`HSKAgentRiskVault.sol`), and a conversational AI trading & risk co-pilot.
 - **Track 2 — Agent Payments & A2A Settlement (HSP):** AP2-inspired EIP-712 **Payment Mandates** (`HSPMandateGateway.sol`) with dry-run `wouldAuthorize()`, per-tx caps, rolling 24h budgets, recipient allowlists, replay protection, compliance receipts, and live **HTTP 402 (`x402`)** A2A paywall settlement.

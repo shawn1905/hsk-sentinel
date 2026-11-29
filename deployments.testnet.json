@@ -1,0 +1,21 @@
+{
+  "network": "HashKey Chain Testnet",
+  "chainId": 133,
+  "rpc": "https://testnet.hsk.xyz",
+  "explorer": "https://testnet-explorer.hskchain.net",
+  "deployer": "0xBAec445B0661cEc2778F22a0e1b0d8e5b7243c84",
+  "contracts": {
+    "HSPMandateGateway": "0x3C66cEE4515058AF85af4AF91a684f72F3EFf068",
+    "HSKAgentRiskVault": "0xC3B766ff72e285c7CE6CaC4D0D0B91629a4aF40b",
+    "TestUSDT": "0xaD5c0F5b3eE0D3FBE2666A922567E453563a01e6",
+    "TestWHSK": "0xe7619ADddb334971ed5bA69571dD53C52E1E7993",
+    "MockHSKSwapRouter": "0x1Ce55f4E5b08dFF3fe19E4aC679fd886C5056786"
+  },
+  "liveTransactions": {
+    "registerMandateBySig": "0xa72fb7556f306f510847350695b5d3b73e760c187d8e5df4e54f027107b56a81",
+    "settleWithMandate": "0xe7b58dab20b9e2df8465a00757a72270c41b240452e69981d7cc3aceaa80c033",
+    "executeGuardedSwap": "0x18beeec55dfccfc9554cfa67f41b2a265719caf458b94e94309b2c23ad3a7ed7"
+  },
+  "mandateId": "0x380163215f8c30b7781d4758afb589182fee003fc26ab49d6a9a4560378631ca",
+  "receiptId": "0x05ba0948607fc18958144b3a95e0c9207d4717eaa7bbd01b0e4be240becc3ba0"
+}

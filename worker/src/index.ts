@@ -40,8 +40,27 @@ const HSK_MAINNET_RPCS = [
   "https://hashkey.drpc.org",
   "https://mainnet.hsk.xyz",
 ];
-const DEMO_GATEWAY = "0x5E71A2A000000000000000000000000000000133";
+const DEMO_GATEWAY = "0x3C66cEE4515058AF85af4AF91a684f72F3EFf068";
+const DEMO_VAULT = "0xC3B766ff72e285c7CE6CaC4D0D0B91629a4aF40b";
+const DEMO_USDT = "0xaD5c0F5b3eE0D3FBE2666A922567E453563a01e6";
 const DEMO_MERCHANT = "0xA86c87D80305fD9C25C00cD9DA343a91fbd1f021";
+const LIVE_TESTNET_DEPLOYMENTS = {
+  network: "HashKey Chain Testnet",
+  chainId: 133,
+  explorer: "https://testnet-explorer.hskchain.net",
+  contracts: {
+    HSPMandateGateway: DEMO_GATEWAY,
+    HSKAgentRiskVault: DEMO_VAULT,
+    TestUSDT: DEMO_USDT,
+    TestWHSK: "0xe7619ADddb334971ed5bA69571dD53C52E1E7993",
+    MockHSKSwapRouter: "0x1Ce55f4E5b08dFF3fe19E4aC679fd886C5056786",
+  },
+  liveTransactions: {
+    registerMandateBySig: "0xa72fb7556f306f510847350695b5d3b73e760c187d8e5df4e54f027107b56a81",
+    settleWithMandate: "0xe7b58dab20b9e2df8465a00757a72270c41b240452e69981d7cc3aceaa80c033",
+    executeGuardedSwap: "0x18beeec55dfccfc9554cfa67f41b2a265719caf458b94e94309b2c23ad3a7ed7",
+  },
+};
 
 async function rpcHexAny(urls: string[], method: string): Promise<{ result: string | null; rpc: string }> {
   for (const url of urls) {
@@ -194,6 +213,8 @@ function renderHtml(): string {
   <div class="tabs">
     <button class="tab active" id="tab1Btn" onclick="switchTab(1)">Track 1 · AI Agent Trading Desk (HSKSwap)</button>
     <button class="tab" id="tab2Btn" onclick="switchTab(2)">Track 2 · HSP AP2 Payment Mandate & x402 A2A</button>
+    <a class="pill" style="text-decoration:none;margin-left:auto;align-self:center;" target="_blank" href="https://testnet-explorer.hskchain.net/address/${DEMO_GATEWAY}">HSP Gateway: 0x3C66...f068 ↗</a>
+    <a class="pill" style="text-decoration:none;align-self:center;" target="_blank" href="https://testnet-explorer.hskchain.net/address/${DEMO_VAULT}">Risk Vault: 0xC3B7...F40b ↗</a>
   </div>
 
   <!-- TRACK 1 -->
@@ -443,7 +464,11 @@ export default {
     }
 
     if (url.pathname === "/health") {
-      return jsonResp({ ok: true, service: "hsk-sentinel", chains: [133, 177] });
+      return jsonResp({ ok: true, service: "hsk-sentinel", chains: [133, 177], deployments: LIVE_TESTNET_DEPLOYMENTS });
+    }
+
+    if (url.pathname === "/api/deployments") {
+      return jsonResp(LIVE_TESTNET_DEPLOYMENTS);
     }
 
     if (url.pathname === "/api/chain") {
