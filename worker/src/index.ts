@@ -72,55 +72,38 @@ function makeTicker(instId: string, last: number, changePct: number, volCcy24h: 
 }
 
 async function fetchLiveTickers(): Promise<TickerInfo[]> {
+  const pairs = [
+    ["HSK_USDT", "HSK-USDT"],
+    ["BTC_USDT", "BTC-USDT"],
+    ["ETH_USDT", "ETH-USDT"],
+    ["SOL_USDT", "SOL-USDT"],
+  ];
   const out: TickerInfo[] = [];
-  // 1. HSK-USDT via Gate.io public spot ticker (reliable from CF Workers)
-  try {
-    const r = await fetch("https://api.gateio.ws/api/v4/spot/tickers?currency_pair=HSK_USDT", {
-      headers: { "User-Agent": "hsk-sentinel/1.0" },
-    });
-    const arr = (await r.json()) as Array<Record<string, string>>;
-    const d = arr?.[0];
-    if (d && Number(d.last) > 0) {
-      out.push(
-        makeTicker(
-          "HSK-USDT",
-          Number(d.last),
-          Number(d.change_percentage || 0),
-          Number(d.quote_volume || 0),
-          Number(d.highest_bid || d.last),
-          Number(d.lowest_ask || d.last),
-        ),
-      );
-    }
-  } catch {
-    // ignore
-  }
-  // 2. BTC/ETH/SOL via Binance public data-api (zero WAF from CF Workers)
-  try {
-    const syms = encodeURIComponent(JSON.stringify(["BTCUSDT", "ETHUSDT", "SOLUSDT"]));
-    const r = await fetch(`https://data-api.binance.vision/api/v3/ticker/24hr?symbols=${syms}`, {
-      headers: { "User-Agent": "hsk-sentinel/1.0" },
-    });
-    const arr = (await r.json()) as Array<Record<string, string>>;
-    if (Array.isArray(arr)) {
-      for (const d of arr) {
-        const base = String(d.symbol || "").replace(/USDT$/, "");
-        if (!base || !(Number(d.lastPrice) > 0)) continue;
-        out.push(
-          makeTicker(
-            `${base}-USDT`,
-            Number(d.lastPrice),
-            Number(d.priceChangePercent || 0),
-            Number(d.quoteVolume || 0),
-            Number(d.bidPrice || d.lastPrice),
-            Number(d.askPrice || d.lastPrice),
-          ),
-        );
+  await Promise.all(
+    pairs.map(async ([gPair, instId]) => {
+      try {
+        const r = await fetch(`https://api.gateio.ws/api/v4/spot/tickers?currency_pair=${gPair}`, {
+          headers: { "User-Agent": "hsk-sentinel/1.0" },
+        });
+        const arr = (await r.json()) as Array<Record<string, string>>;
+        const d = arr?.[0];
+        if (d && Number(d.last) > 0) {
+          out.push(
+            makeTicker(
+              instId,
+              Number(d.last),
+              Number(d.change_percentage || 0),
+              Number(d.quote_volume || 0),
+              Number(d.highest_bid || d.last),
+              Number(d.lowest_ask || d.last),
+            ),
+          );
+        }
+      } catch {
+        // ignore transient error
       }
-    }
-  } catch {
-    // ignore
-  }
+    }),
+  );
   const order = new Map([["HSK-USDT", 0], ["BTC-USDT", 1], ["ETH-USDT", 2], ["SOL-USDT", 3]]);
   out.sort((a, b) => (order.get(a.instId) ?? 99) - (order.get(b.instId) ?? 99));
   return out;
@@ -331,9 +314,9 @@ async function loadTelemetry(){
   const [cRes, mRes] = await Promise.all([fetch('/api/chain'), fetch('/api/market')]);
   const chain = await cRes.json();
   const mkt = await mRes.json();
-  document.getElementById('chainBadge').textContent = \`HashKey Testnet (133) · Block #\${chain.testnetBlock || 'live'}\`;
-  document.getElementById('kpiBlock').textContent = chain.testnetBlock ? '#'+chain.testnetBlock : 'LIVE';
-  document.getElementById('kpiChainSub').textContent = \`Mainnet (177): #\${chain.mainnetBlock || 'live'} · RPC OK\`;
+  document.getElementById('chainBadge').textContent = \`HashKey Chain (177) · Block #\${chain.mainnetBlock || chain.testnetBlock || 'live'}\`;
+  document.getElementById('kpiBlock').textContent = chain.mainnetBlock ? '#'+chain.mainnetBlock : (chain.testnetBlock ? '#'+chain.testnetBlock : 'LIVE');
+  document.getElementById('kpiChainSub').textContent = \`Mainnet (177) · Testnet (133) Ready\`;
   state.tickers = mkt.tickers || [];
   const rows = state.tickers.map(t => {
     const cls = t.changePct >= 0 ? 'pos' : 'neg';
