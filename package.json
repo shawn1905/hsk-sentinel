@@ -1,0 +1,16 @@
+{
+  "name": "hsk-sentinel",
+  "version": "1.0.0",
+  "description": "HSK-Sentinel: Risk-Gated AI Trading Agent & HSP AP2 A2A Payment Mandate Gateway on HashKey Chain",
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "node test/run_tests.mjs",
+    "deploy:testnet": "node scripts/deploy_testnet.mjs"
+  },
+  "dependencies": {
+    "ethers": "^6.17.0",
+    "ganache": "^7.9.2",
+    "solc": "^0.8.39"
+  }
+}
